@@ -1,8 +1,9 @@
-import os, json, glob, base64, re
-import anthropic
+import os, json, glob, re
+from google import genai
+from google.genai import types
 
-client = anthropic.Anthropic()
-MODEL = os.environ.get("MODEL", "claude-sonnet-4-6")
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+MODEL = os.environ.get("MODEL", "gemini-2.5-flash")
 
 PROMPT = """These are the first and last frame of one shot from a 3D animated short.
 Return JSON only, no other text:
@@ -14,13 +15,9 @@ Return JSON only, no other text:
  "palette": ["#hex", "#hex", "#hex"],
  "scale_contrast": "yes|no"}"""
 
-def b64(p):
-    return base64.standard_b64encode(open(p, "rb").read()).decode()
-
 def img(p):
-    return {"type": "image",
-            "source": {"type": "base64", "media_type": "image/jpeg",
-                       "data": b64(p)}}
+    return types.Part.from_bytes(
+        data=open(p, "rb").read(), mime_type="image/jpeg")
 
 out = []
 for a in sorted(glob.glob("frames/*_a.jpg")):
@@ -28,12 +25,9 @@ for a in sorted(glob.glob("frames/*_a.jpg")):
     if not os.path.exists(b):
         continue
     try:
-        r = client.messages.create(
-            model=MODEL, max_tokens=400,
-            messages=[{"role": "user",
-                       "content": [img(a), img(b),
-                                   {"type": "text", "text": PROMPT}]}])
-        txt = re.sub(r"```json|```", "", r.content[0].text).strip()
+        r = client.models.generate_content(
+            model=MODEL, contents=[img(a), img(b), PROMPT])
+        txt = re.sub(r"```json|```", "", r.text).strip()
         d = json.loads(txt)
         d["id"] = os.path.basename(a)[:-6]
         out.append(d)
