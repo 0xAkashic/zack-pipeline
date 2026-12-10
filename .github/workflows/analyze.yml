@@ -1,0 +1,25 @@
+name: Analyze
+on: workflow_dispatch
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install "scenedetect[opencv-headless]" anthropic
+      - run: python analyze_cuts.py
+      - run: python extract_frames.py
+      - run: python vision_analyze.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python build_profile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: style-profile
+          path: |
+            STYLE_PROFILE.json
+            cut_stats.json
+            shot_analysis.json
