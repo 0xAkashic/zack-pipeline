@@ -1,0 +1,89 @@
+{
+  "character": "Round-headed stylized figure, blue shirt, warm skin tone",
+  "fps": 12,
+  "height": 960,
+  "samples": 8,
+  "scenes": [
+    {
+      "action": "giant elephant walks toward village",
+      "camera_move": "push_in",
+      "duration": 2.0,
+      "id": 1,
+      "shot_size": "wide",
+      "vo": "This elephant had one rule: never stop walking."
+    },
+    {
+      "action": "villager looks up in fear",
+      "camera_move": "shake",
+      "duration": 2.0,
+      "id": 2,
+      "shot_size": "close",
+      "vo": "Then the ground began to shake."
+    },
+    {
+      "action": "elephant circles the village well",
+      "camera_move": "orbit",
+      "duration": 2.0,
+      "id": 3,
+      "shot_size": "medium",
+      "vo": "It was not looking for food."
+    },
+    {
+      "action": "village seen small against elephant",
+      "camera_move": "pull_out",
+      "duration": 2.0,
+      "id": 4,
+      "shot_size": "wide",
+      "vo": "It was looking for the way home."
+    },
+    {
+      "action": "villager points to the road",
+      "camera_move": "pan",
+      "duration": 2.0,
+      "id": 5,
+      "shot_size": "medium",
+      "vo": "And the road was right there."
+    },
+    {
+      "action": "elephant turns back",
+      "camera_move": "push_in",
+      "duration": 2.0,
+      "id": 6,
+      "shot_size": "close",
+      "vo": "So it walked on."
+    },
+    {
+      "action": "elephant walks away into distance",
+      "camera_move": "pull_out",
+      "duration": 2.0,
+      "id": 7,
+      "shot_size": "wide",
+      "vo": "Never stopping. That was the rule."
+    },
+    {
+      "action": "villager watches from doorway",
+      "camera_move": "orbit",
+      "duration": 2.0,
+      "id": 8,
+      "shot_size": "medium",
+      "vo": "And the village never forgot it."
+    },
+    {
+      "action": "ground trembles one last time",
+      "camera_move": "shake",
+      "duration": 2.0,
+      "id": 9,
+      "shot_size": "close",
+      "vo": "Because some rules walk."
+    },
+    {
+      "action": "empty road where elephant walked",
+      "camera_move": "push_in",
+      "duration": 2.0,
+      "id": 10,
+      "shot_size": "wide",
+      "vo": "And never stop walking."
+    }
+  ],
+  "width": 540
+}
