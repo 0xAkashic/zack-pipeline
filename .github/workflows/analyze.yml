@@ -9,12 +9,12 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install "scenedetect[opencv-headless]" anthropic
+          pip install "scenedetect[opencv-headless]" google-genai
       - run: python analyze_cuts.py
       - run: python extract_frames.py
       - run: python vision_analyze.py
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python build_profile.py
       - uses: actions/upload-artifact@v4
         with:
