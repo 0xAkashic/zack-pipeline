@@ -1,0 +1,30 @@
+name: Render
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Validate
+        run: python3 validate_scenes.py
+      - name: Render frames
+        run: blender -b -P build_scene.py -- scenes.json
+      - name: Make video
+        run: |
+          FPS=$(python3 -c "import json;print(json.load(open('scenes.json')).get('fps',24))")
+          if [ -f vo.mp3 ]; then
+            ffmpeg -y -framerate $FPS -i out/frame_%04d.png -i vo.mp3 \
+              -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest final.mp4
+          else
+            ffmpeg -y -framerate $FPS -i out/frame_%04d.png \
+              -c:v libx264 -pix_fmt yuv420p final.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: final.mp4
