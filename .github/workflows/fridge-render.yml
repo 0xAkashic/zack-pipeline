@@ -1,0 +1,43 @@
+name: fridge-render
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk:
+          - {start: 1, end: 66}
+          - {start: 67, end: 132}
+          - {start: 133, end: 198}
+          - {start: 199, end: 264}
+          - {start: 265, end: 330}
+          - {start: 331, end: 396}
+          - {start: 397, end: 462}
+          - {start: 463, end: 528}
+          - {start: 529, end: 594}
+          - {start: 595, end: 660}
+          - {start: 661, end: 726}
+          - {start: 727, end: 792}
+          - {start: 793, end: 858}
+          - {start: 859, end: 924}
+          - {start: 925, end: 990}
+          - {start: 991, end: 1056}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender 4.0.2
+        run: |
+          wget -q https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          tar -xf blender-4.0.2-linux-x64.tar.xz
+      - name: Render chunk ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+        run: |
+          mkdir -p frames
+          ./blender-4.0.2-linux-x64/blender -b fridge/fridge_anim.blend -o frames/frame_ -s ${{ matrix.chunk.start }} -e ${{ matrix.chunk.end }} -a 2>&1 | grep -E 'Saved|Error' | tail -3
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+          path: frames/
+          retention-days: 7
