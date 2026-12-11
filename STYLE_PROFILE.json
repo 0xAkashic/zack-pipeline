@@ -1,0 +1,98 @@
+{
+  "videos_analyzed": 19,
+  "avg_shot_sec": 2.76,
+  "avg_shot_sec_range": [
+    1.47,
+    5.71
+  ],
+  "avg_cuts_first_3s": 1.9,
+  "shot_size": {
+    "medium": 0.61,
+    "wide": 0.28,
+    "close": 0.1
+  },
+  "angle": {
+    "eye": 0.43,
+    "high": 0.32,
+    "low": 0.2,
+    "top": 0.02,
+    "over_the_shoulder": 0.01,
+    "over-the-shoulder": 0.01
+  },
+  "camera_move": {
+    "push_in": 0.44,
+    "static": 0.41,
+    "shake": 0.08,
+    "pull_out": 0.03,
+    "pan": 0.03,
+    "orbit": 0.01
+  },
+  "scale_contrast": {
+    "no": 0.79,
+    "yes": 0.21
+  },
+  "lighting_examples": [
+    "bright daylight under a clear blue sky",
+    "cool interior and doorway lighting",
+    "warm directional light from a single lantern creating long shadows",
+    "bright outdoor daylight",
+    "evening exterior lighting",
+    "cool-toned outdoor daylight with blueish tint",
+    "diffuse indoor lighting",
+    "daylight",
+    "dim indoor fluorescent lighting",
+    "Cool blue cinematic lighting with strong highlights on the face and thought bubble"
+  ],
+  "palette_examples": [
+    [
+      "#16a8b7",
+      "#3c5096",
+      "#dfd2be"
+    ],
+    [
+      "#1ea5b8",
+      "#f4b3b1",
+      "#706d72"
+    ],
+    [
+      "#42b2c1",
+      "#e3d2be",
+      "#4b413c"
+    ],
+    [
+      "#7cd3ec",
+      "#e3d2bf",
+      "#3b393b"
+    ],
+    [
+      "#4db6ac",
+      "#ffffff",
+      "#8d6e63"
+    ],
+    [
+      "#4a82b0",
+      "#dfcfad",
+      "#353230"
+    ],
+    [
+      "#4fc3f7",
+      "#eeeeee",
+      "#d7ccc8"
+    ],
+    [
+      "#1ba7c7",
+      "#f2dfca",
+      "#ecebeb"
+    ],
+    [
+      "#ff1a40",
+      "#211a30",
+      "#00bfff"
+    ],
+    [
+      "#4db6e5",
+      "#dce3ea",
+      "#3c4d5d"
+    ]
+  ]
+}
