@@ -25,10 +25,10 @@ if n and static / n > 0.5:
     errs.append("more than 50 percent static shots")
 push = sum(1 for s in cfg["scenes"] if s.get("camera_move") == "push_in")
 if n and push / n < 0.3:
-    warns.append("push_in under 30 percent, profile is ~44")
+    warns.append("push_in under 30 percent, profile is ~45")
 medium = sum(1 for s in cfg["scenes"] if s.get("shot_size") == "medium")
 if n and medium / n < 0.4:
-    warns.append("medium shots under 40 percent, profile is ~61")
+    warns.append("medium shots under 40 percent, profile is ~54")
 
 if os.path.exists("STYLE_PROFILE.json"):
     prof = json.load(open("STYLE_PROFILE.json"))

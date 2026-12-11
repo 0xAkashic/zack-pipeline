@@ -7,7 +7,7 @@
     {
       "action": "giant elephant walks toward village",
       "camera_move": "push_in",
-      "duration": 2.0,
+      "duration": 3.0,
       "id": 1,
       "shot_size": "wide",
       "vo": "This elephant had one rule: never stop walking."
@@ -49,13 +49,13 @@
       "camera_move": "push_in",
       "duration": 2.0,
       "id": 6,
-      "shot_size": "close",
+      "shot_size": "medium",
       "vo": "So it walked on."
     },
     {
       "action": "elephant walks away into distance",
       "camera_move": "pull_out",
-      "duration": 2.0,
+      "duration": 3.0,
       "id": 7,
       "shot_size": "wide",
       "vo": "Never stopping. That was the rule."

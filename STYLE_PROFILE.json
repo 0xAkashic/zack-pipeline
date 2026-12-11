@@ -1,98 +1,99 @@
 {
-  "videos_analyzed": 19,
-  "avg_shot_sec": 2.76,
+  "videos_analyzed": 20,
+  "fps": 30,
+  "vision_model": "zai-org/GLM-5.3-Flash",
+  "avg_shot_sec": 3.24,
   "avg_shot_sec_range": [
     1.47,
-    5.71
+    12.4
   ],
   "avg_cuts_first_3s": 1.9,
   "shot_size": {
-    "medium": 0.61,
-    "wide": 0.28,
-    "close": 0.1
+    "medium": 0.54,
+    "wide": 0.27,
+    "close": 0.19,
+    "over_the_shoulder_wide": 0.0
   },
   "angle": {
-    "eye": 0.43,
-    "high": 0.32,
-    "low": 0.2,
-    "top": 0.02,
-    "over_the_shoulder": 0.01,
-    "over-the-shoulder": 0.01
+    "eye": 0.67,
+    "high": 0.23,
+    "low": 0.07,
+    "top": 0.03
   },
   "camera_move": {
-    "push_in": 0.44,
-    "static": 0.41,
-    "shake": 0.08,
-    "pull_out": 0.03,
-    "pan": 0.03,
-    "orbit": 0.01
+    "push_in": 0.45,
+    "pull_out": 0.24,
+    "pan": 0.17,
+    "static": 0.08,
+    "orbit": 0.04,
+    "shake": 0.01
   },
   "scale_contrast": {
-    "no": 0.79,
-    "yes": 0.21
+    "no": 0.61,
+    "yes": 0.39
   },
   "lighting_examples": [
-    "bright daylight under a clear blue sky",
-    "cool interior and doorway lighting",
-    "warm directional light from a single lantern creating long shadows",
-    "bright outdoor daylight",
-    "evening exterior lighting",
-    "cool-toned outdoor daylight with blueish tint",
-    "diffuse indoor lighting",
-    "daylight",
-    "dim indoor fluorescent lighting",
-    "Cool blue cinematic lighting with strong highlights on the face and thought bubble"
+    "soft even studio lighting with purple glow on chest",
+    "bright, even studio lighting",
+    "bright soft daylight with glossy highlights on wet skin",
+    "warm firelight from torches casting strong shadows",
+    "cool blue-tinted night lighting with strong shadows",
+    "soft ambient with glowing green highlights",
+    "smoke-diffused daylight with dark shadows",
+    "bright headlight glow on dark nighttime road",
+    "bright natural daylight with soft outdoor sunlight",
+    "overcast, diffused stormy daylight"
   ],
   "palette_examples": [
     [
-      "#16a8b7",
-      "#3c5096",
-      "#dfd2be"
+      "#2fbfbf",
+      "#4a7fd4",
+      "#f2a0c0"
     ],
     [
-      "#1ea5b8",
-      "#f4b3b1",
-      "#706d72"
+      "#3ac0c0",
+      "#f2a7c3",
+      "#d94f6a"
     ],
     [
-      "#42b2c1",
-      "#e3d2be",
-      "#4b413c"
+      "#3ec6c6",
+      "#e8e8e8",
+      "#c9a97a"
     ],
     [
-      "#7cd3ec",
-      "#e3d2bf",
-      "#3b393b"
+      "#7fd4d4",
+      "#c8c8cc",
+      "#e8c93a"
     ],
     [
-      "#4db6ac",
-      "#ffffff",
-      "#8d6e63"
+      "#00b4c8",
+      "#f5f0e8",
+      "#3b6fc9"
     ],
     [
-      "#4a82b0",
-      "#dfcfad",
-      "#353230"
+      "#c8c8c8",
+      "#e8b23a",
+      "#8fd4e8"
     ],
     [
-      "#4fc3f7",
-      "#eeeeee",
-      "#d7ccc8"
+      "#3ecfd0",
+      "#f2ead9",
+      "#d9a56b"
     ],
     [
-      "#1ba7c7",
-      "#f2dfca",
-      "#ecebeb"
+      "#e0e4e8",
+      "#4fb3c9",
+      "#d9b58a"
     ],
     [
-      "#ff1a40",
-      "#211a30",
-      "#00bfff"
+      "#e8114b",
+      "#2ecbe6",
+      "#f5f5f5"
     ],
     [
-      "#4db6e5",
-      "#dce3ea",
-      "#3c4d5d"
+      "#00bcd4",
+      "#e0e0e0",
+      "#f5c518"
     ]
   ]
 }

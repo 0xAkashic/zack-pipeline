@@ -6,7 +6,7 @@ Rendering runs on GitHub Actions with headless Blender (bpy).
 - Read STYLE_GUIDE.md, STYLE_PROFILE.json and MISTAKES.md before every task.
 - Study examples/ and copy their structure, never their story.
 - Output scenes only in scenes.json format.
-- Every shot: one action, one camera move, 1-3.5 seconds.
+- Every shot: one action, one camera move, 0.7-6 seconds (median ~1.8s).
 - Run: python validate_scenes.py before telling me it is done.
 - Never change render.yml without telling me why.
 - If something will not work on Termux or free tier, say so. Do not guess.
