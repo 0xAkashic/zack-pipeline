@@ -1,0 +1,32 @@
+name: Lemon Render
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender > /dev/null
+          blender --version | head -1
+      - name: Render chunk
+        run: |
+          START=$(( ${{ matrix.chunk }} * 57 + 1 ))
+          END=$(( START + 56 ))
+          if [ $END -gt 905 ]; then END=905; fi
+          echo "Frames $START-$END"
+          mkdir -p frames
+          blender -b lemon/lemon_anim.blend -o frames/f_ -s $START -e $END -a
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lemon-frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 7
