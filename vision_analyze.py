@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-MODEL = os.environ.get("MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")
 
 PROMPT = """These are the first and last frame of one shot from a 3D animated short.
 Return JSON only, no other text:
