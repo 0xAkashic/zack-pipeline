@@ -1,0 +1,32 @@
+name: Bicycle F1 Render
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender > /dev/null
+          blender --version | head -1
+      - name: Render chunk
+        run: |
+          START=$(( ${{ matrix.chunk }} * 59 + 1 ))
+          END=$(( START + 59 - 1 ))
+          if [ $END -gt 935 ]; then END=935; fi
+          echo "Frames $START-$END of 935"
+          mkdir -p frames
+          blender -b bicycle-f1/f1_anim.blend -o frames/f_ -s $START -e $END -a
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bicycle-f1-frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 7
